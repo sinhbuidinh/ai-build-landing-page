@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Name</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    [data-section="hero"] { padding: 80px 0 60px; text-align: center; }
+    [data-section="hero"] img { width: 340px; height: 340px; object-fit: cover; border-radius: 16px; margin-bottom: 40px; }
+    [data-section="hero"] h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; }
+    [data-section="hero"] .tagline { font-size: 1.2rem; color: #555; max-width: 600px; margin: 0 auto 28px; }
+    .cta-btn { display: inline-block; background: #111; color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }
+    .cta-btn:hover { background: #333; }
+
+    /* Variant selector */
+    .variant-selector { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .variant-group { text-align: center; }
+    .variant-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .variant-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .variant-option { background: #fff; color: #374151; border: 1.5px solid #d1d5db; padding: 7px 18px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .variant-option:hover, .variant-option.selected { border-color: #111; color: #111; background: #f5f5f5; }
+
+    /* Price */
+    [data-section="price"] { padding: 32px 0; text-align: center; border-top: 1px solid #eee; }
+    .price { font-size: 2rem; font-weight: 700; color: #111; }
+    .price-note { color: #777; font-size: 0.9rem; margin-top: 4px; }
+
+    /* Features */
+    [data-section="features"] { padding: 60px 0; }
+    [data-section="features"] h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 32px; text-align: center; }
+    .features-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .feature-item { padding: 20px; border: 1px solid #eee; border-radius: 12px; }
+    .feature-item .icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .feature-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .feature-item p { font-size: 0.9rem; color: #666; }
+
+    /* Footer */
+    [data-section="footer"] { padding: 40px 0; text-align: center; color: #999; font-size: 0.9rem; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <div class="container" id="page-container">
+    <section data-section="hero" id="hero">
+      <img src="PLACEHOLDER_IMAGE" alt="Product image" id="hero-image">
+      <h1 id="hero-title">PLACEHOLDER_PRODUCT_NAME</h1>
+      <p class="tagline" id="hero-tagline">PLACEHOLDER_TAGLINE</p>
+      <div class="variant-selector" id="hero-variants">
+        <div class="variant-group" id="variant-group-1">
+          <label id="variant-label-1">PLACEHOLDER_OPTION_1</label>
+          <div class="variant-options" id="variant-options-1">
+            <button class="variant-option selected" id="variant-opt-1a">PLACEHOLDER_VALUE_1A</button>
+            <button class="variant-option" id="variant-opt-1b">PLACEHOLDER_VALUE_1B</button>
+          </div>
+        </div>
+      </div>
+      <button class="cta-btn" id="hero-cta-btn">Buy Now</button>
+    </section>
+
+    <section data-section="price" id="price">
+      <div class="price" id="price-value">$PLACEHOLDER_PRICE</div>
+      <div class="price-note" id="price-note">Free shipping · 30-day returns</div>
+    </section>
+
+    <section data-section="features" id="features">
+      <h2 id="features-title">Key Features</h2>
+      <ul class="features-list" id="features-list">
+        <li class="feature-item" id="feature-1">
+          <div class="icon" id="feature-1-icon">✦</div>
+          <h3 id="feature-1-title">Feature One</h3>
+          <p id="feature-1-desc">Short description of this feature goes here.</p>
+        </li>
+        <li class="feature-item" id="feature-2">
+          <div class="icon" id="feature-2-icon">✦</div>
+          <h3 id="feature-2-title">Feature Two</h3>
+          <p id="feature-2-desc">Short description of this feature goes here.</p>
+        </li>
+        <li class="feature-item" id="feature-3">
+          <div class="icon" id="feature-3-icon">✦</div>
+          <h3 id="feature-3-title">Feature Three</h3>
+          <p id="feature-3-desc">Short description of this feature goes here.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section data-section="footer" id="footer">
+      <p id="footer-copy">&copy; 2024 PLACEHOLDER_BRAND. All rights reserved.</p>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.variant-options').forEach(group => {
+      group.querySelectorAll('.variant-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

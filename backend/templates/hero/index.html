@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Name</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #0a0a0a; color: #f5f5f5; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+    /* Nav */
+    [data-section="nav"] { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.05em; color: #fff; }
+    .nav-cta { background: #fff; color: #000; padding: 10px 24px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: none; }
+
+    /* Hero split */
+    [data-section="hero"] { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 100px 0 80px; }
+    .hero-text h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .hero-text .accent { color: #f59e0b; }
+    .hero-text p { color: #aaa; font-size: 1.1rem; line-height: 1.7; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: #f59e0b; color: #000; padding: 14px 32px; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; }
+    .btn-secondary { background: transparent; color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 600; border: 1px solid #444; cursor: pointer; font-size: 1rem; }
+    .hero-image img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid #222; }
+
+    /* Variant selector */
+    .variant-selector { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .variant-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .variant-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .variant-option { background: #1a1a1a; color: #ddd; border: 1px solid #333; padding: 7px 16px; border-radius: 6px; font-size: 0.9rem; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .variant-option:hover, .variant-option.selected { border-color: #f59e0b; color: #f59e0b; }
+
+    /* Stats */
+    [data-section="stats"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #222; border: 1px solid #222; border-radius: 12px; overflow: hidden; margin-bottom: 80px; }
+    .stat { background: #111; padding: 32px; text-align: center; }
+    .stat .number { font-size: 2rem; font-weight: 800; color: #f59e0b; }
+    .stat .label { font-size: 0.85rem; color: #777; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Features */
+    [data-section="features"] { padding: 80px 0; }
+    [data-section="features"] h2 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 48px; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .feature-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 28px; }
+    .feature-card .icon { width: 44px; height: 44px; background: #1a1a1a; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 16px; border: 1px solid #333; }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { color: #888; font-size: 0.9rem; line-height: 1.6; }
+
+    /* Gallery */
+    [data-section="gallery"] { padding: 60px 0; }
+    [data-section="gallery"] h2 { font-size: 1.6rem; font-weight: 700; text-align: center; margin-bottom: 32px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid #222; }
+
+    /* CTA Banner */
+    [data-section="cta"] { background: #f59e0b; color: #000; border-radius: 20px; padding: 60px; text-align: center; margin: 40px 0 80px; }
+    [data-section="cta"] h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+    [data-section="cta"] p { font-size: 1rem; opacity: 0.7; margin-bottom: 28px; }
+    [data-section="cta"] .price { font-size: 2.5rem; font-weight: 900; margin-bottom: 24px; }
+    .btn-dark { background: #000; color: #fff; padding: 16px 40px; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; }
+
+    /* Footer */
+    [data-section="footer"] { padding: 40px 0; text-align: center; color: #555; font-size: 0.875rem; border-top: 1px solid #222; }
+
+    @media (max-width: 768px) {
+      [data-section="hero"] { grid-template-columns: 1fr; }
+      [data-section="stats"] { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      [data-section="cta"] { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page-container">
+    <nav data-section="nav" id="nav">
+      <span class="brand" id="nav-brand">PLACEHOLDER_BRAND</span>
+      <button class="nav-cta" id="nav-cta">Shop Now</button>
+    </nav>
+
+    <section data-section="hero" id="hero">
+      <div class="hero-text" id="hero-text">
+        <h1 id="hero-title">PLACEHOLDER_PRODUCT_NAME <span class="accent" id="hero-title-accent">.</span></h1>
+        <p id="hero-description">PLACEHOLDER_DESCRIPTION</p>
+        <div class="variant-selector" id="hero-variants">
+          <div class="variant-group" id="variant-group-1">
+            <label id="variant-label-1">PLACEHOLDER_OPTION_1</label>
+            <div class="variant-options" id="variant-options-1">
+              <button class="variant-option selected" id="variant-opt-1a">PLACEHOLDER_VALUE_1A</button>
+              <button class="variant-option" id="variant-opt-1b">PLACEHOLDER_VALUE_1B</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-actions" id="hero-actions">
+          <button class="btn-primary" id="hero-buy-btn">Buy Now — $PLACEHOLDER_PRICE</button>
+          <button class="btn-secondary" id="hero-learn-more-btn">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-image" id="hero-image-wrap">
+        <img src="PLACEHOLDER_IMAGE_1" alt="Product" id="hero-image">
+      </div>
+    </section>
+
+    <div data-section="stats" id="stats">
+      <div class="stat" id="stat-rating"><div class="number" id="stat-rating-number">4.9★</div><div class="label" id="stat-rating-label">Average Rating</div></div>
+      <div class="stat" id="stat-customers"><div class="number" id="stat-customers-number">10K+</div><div class="label" id="stat-customers-label">Happy Customers</div></div>
+      <div class="stat" id="stat-warranty"><div class="number" id="stat-warranty-number">2yr</div><div class="label" id="stat-warranty-label">Warranty</div></div>
+    </div>
+
+    <section data-section="features" id="features">
+      <h2 id="features-title">Why Choose This?</h2>
+      <div class="features-grid" id="features-grid">
+        <div class="feature-card" id="feature-1">
+          <div class="icon" id="feature-1-icon">⚡</div>
+          <h3 id="feature-1-title">Feature One</h3>
+          <p id="feature-1-desc">Compelling feature description that highlights a key benefit to the customer.</p>
+        </div>
+        <div class="feature-card" id="feature-2">
+          <div class="icon" id="feature-2-icon">🎯</div>
+          <h3 id="feature-2-title">Feature Two</h3>
+          <p id="feature-2-desc">Compelling feature description that highlights a key benefit to the customer.</p>
+        </div>
+        <div class="feature-card" id="feature-3">
+          <div class="icon" id="feature-3-icon">🛡️</div>
+          <h3 id="feature-3-title">Feature Three</h3>
+          <p id="feature-3-desc">Compelling feature description that highlights a key benefit to the customer.</p>
+        </div>
+        <div class="feature-card" id="feature-4">
+          <div class="icon" id="feature-4-icon">🔧</div>
+          <h3 id="feature-4-title">Feature Four</h3>
+          <p id="feature-4-desc">Compelling feature description that highlights a key benefit to the customer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="gallery" id="gallery">
+      <h2 id="gallery-title">Product Gallery</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <img src="PLACEHOLDER_IMAGE_1" alt="Product view 1" id="gallery-img-1">
+        <img src="PLACEHOLDER_IMAGE_2" alt="Product view 2" id="gallery-img-2">
+        <img src="PLACEHOLDER_IMAGE_3" alt="Product view 3" id="gallery-img-3">
+      </div>
+    </section>
+
+    <section data-section="cta" id="cta">
+      <h2 id="cta-title">Ready to Experience It?</h2>
+      <p id="cta-subtitle">Join thousands of satisfied customers</p>
+      <div class="price" id="cta-price">$PLACEHOLDER_PRICE</div>
+      <button class="btn-dark" id="cta-btn">Add to Cart</button>
+    </section>
+
+    <footer data-section="footer" id="footer">
+      <p id="footer-copy">&copy; 2024 PLACEHOLDER_BRAND · All rights reserved</p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.variant-options').forEach(group => {
+      group.querySelectorAll('.variant-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

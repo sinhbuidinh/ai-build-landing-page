@@ -1,0 +1,48 @@
+# AI Product Landing Page Builder — run backend + frontend with Docker.
+# Prerequisites: copy backend/.env.example to backend/.env and set your AI API key(s).
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "8080"
+      # Paths inside the container (data persisted via volumes)
+      DB_PATH: /app/data/app.db
+      DEPLOYED_DIR: /app/deployed
+      # So deployed page URLs work when opened from the host
+      PUBLIC_BASE_URL: http://localhost:8080
+    volumes:
+      - backend_data:/app/data
+      - backend_deployed:/app/deployed
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5176:5176"
+    environment:
+      # Browser (on host) calls the API at this URL
+      VITE_API_URL: http://localhost:8080
+    volumes:
+      # Mount source for live reload during development
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: ai-product-page-builder
+
+volumes:
+  backend_data:
+  backend_deployed:
