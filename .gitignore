@@ -1,5 +1,6 @@
 .git_bk
 .env
+auth.json
 
 # backend
 backend/.env
